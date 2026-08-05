@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View your saved favorite jobs on CareerConnect">
+    <title>Favorites - CareerConnect</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand" aria-label="CareerConnect Home">
+                <svg class="navbar-logo" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="40" height="40" rx="8" fill="#0F62FE"/>
+                    <path d="M20 8L28 16H24V28H16V16H12L20 8Z" fill="white"/>
+                </svg>
+                <span class="navbar-title">CareerConnect</span>
+            </a>
+            
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="jobs.html" class="nav-link">Find Jobs</a>
+                </li>
+                <li class="nav-item">
+                    <a href="favorites.html" class="nav-link active" aria-current="page">Favorites</a>
+                </li>
+            </ul>
+            
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <svg class="theme-icon sun" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="2"/>
+                    <path d="M10 2V4M10 16V18M18 10H16M4 10H2M15.66 4.34L14.25 5.75M5.75 14.25L4.34 15.66M15.66 15.66L14.25 14.25M5.75 5.75L4.34 4.34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <svg class="theme-icon moon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Favorites Section -->
+    <section class="section" aria-labelledby="favorites-title">
+        <div class="container">
+            <div class="page-header">
+                <h1 id="favorites-title" class="page-title">Saved Jobs</h1>
+                <p class="page-subtitle">Your personally curated list of favorite job opportunities</p>
+            </div>
+            
+            <!-- Stats Bar -->
+            <div class="favorites-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="favoritesCount">0</span>
+                    <span class="stat-label">Saved Jobs</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="newJobsCount">0</span>
+                    <span class="stat-label">New This Week</span>
+                </div>
+                <button class="btn btn-outline btn-sm" id="clearAllFavorites">Clear All</button>
+            </div>
+            
+            <!-- Favorites Grid -->
+            <div class="jobs-grid" id="favoritesGrid">
+                <!-- Skeleton loading -->
+                <div class="job-card skeleton" aria-hidden="true">
+                    <div class="job-card-header">
+                        <div class="skeleton-logo"></div>
+                        <div class="skeleton-text skeleton-title"></div>
+                    </div>
+                    <div class="job-card-body">
+                        <div class="skeleton-text skeleton-line"></div>
+                        <div class="skeleton-text skeleton-line"></div>
+                        <div class="skeleton-text skeleton-short"></div>
+                    </div>
+                </div>
+                <div class="job-card skeleton" aria-hidden="true">
+                    <div class="job-card-header">
+                        <div class="skeleton-logo"></div>
+                        <div class="skeleton-text skeleton-title"></div>
+                    </div>
+                    <div class="job-card-body">
+                        <div class="skeleton-text skeleton-line"></div>
+                        <div class="skeleton-text skeleton-line"></div>
+                        <div class="skeleton-text skeleton-short"></div>
+                    </div>
+                </div>
+                <div class="job-card skeleton" aria-hidden="true">
+                    <div class="job-card-header">
+                        <div class="skeleton-logo"></div>
+                        <div class="skeleton-text skeleton-title"></div>
+                    </div>
+                    <div class="job-card-body">
+                        <div class="skeleton-text skeleton-line"></div>
+                        <div class="skeleton-text skeleton-line"></div>
+                        <div class="skeleton-text skeleton-short"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" hidden>
+                <svg class="empty-icon" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M32 8L40 16H36V28H28V16H24L32 8Z" stroke="#E0E0E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 36V48C16 50.2091 17.7909 52 20 52H44C46.2091 52 48 50.2091 48 48V36" stroke="#E0E0E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h3 class="empty-title">No saved jobs yet</h3>
+                <p class="empty-text">Start exploring and save jobs that interest you</p>
+                <a href="jobs.html" class="btn btn-primary">Browse Jobs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recently Viewed Section -->
+    <section class="section section-alt" aria-labelledby="recent-viewed-title">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="recent-viewed-title" class="section-title">Recently Viewed</h2>
+                <button class="section-link" id="clearHistory">Clear History</button>
+            </div>
+            
+            <div class="jobs-grid" id="recentlyViewed">
+                <!-- Recently viewed jobs will be populated here -->
+            </div>
+            
+            <!-- Empty State for Recently Viewed -->
+            <div class="empty-state empty-state-sm" id="recentEmptyState" hidden>
+                <svg class="empty-icon empty-icon-sm" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="24" cy="24" r="20" stroke="#E0E0E0" stroke-width="3"/>
+                    <path d="M24 14V24M24 34V34.01" stroke="#E0E0E0" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <h4 class="empty-title-sm">No recently viewed jobs</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-container">
+            <div class="footer-section">
+                <h3 class="footer-title">CareerConnect</h3>
+                <p class="footer-text">Your gateway to finding the perfect job opportunity. Connect with top employers and build your career.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="jobs.html">Find Jobs</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-heading">Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Career Tips</a></li>
+                    <li><a href="#">Resume Builder</a></li>
+                    <li><a href="#">Interview Prep</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-heading">Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 CareerConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" role="alert" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner" aria-hidden="true">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- JavaScript -->
+    <script type="module" src="js/favorites.js"></script>
+</body>
+</html>

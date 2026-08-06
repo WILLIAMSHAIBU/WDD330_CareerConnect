@@ -366,6 +366,23 @@ export function initializeTheme() {
     }
 }
 
+/**
+ * Setup theme toggle button
+ * @param {HTMLElement} button - Theme toggle button
+ */
+export function setupThemeToggle(button) {
+    if (!button) return;
+    
+    button.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        
+        applyTheme(newTheme);
+        localStorage.setItem('careerconnect_theme', newTheme);
+        showToast(`${newTheme.charAt(0).toUpperCase() + newTheme.slice(1)} mode enabled`, 'info');
+    });
+}
+
 // ==================== Utility Functions ====================
 
 /**

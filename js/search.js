@@ -18,8 +18,7 @@ import {
     showToast,
     debounce,
     initializeTheme,
-    setupThemeToggle,
-    applyTheme
+    setupThemeToggle
 } from './ui.js';
 
 // State

@@ -16,7 +16,8 @@ import {
     showToast,
     debounce,
     initializeTheme,
-    setupThemeToggle
+    setupThemeToggle,
+    applyTheme
 } from './ui.js';
 
 // DOM Elements
@@ -37,7 +38,10 @@ let currentFilters = [];
 function initializeHomePage() {
     initializeStorage();
     initializeTheme();
-    setupThemeToggle(document.getElementById('themeToggle'));
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        setupThemeToggle(themeToggle);
+    }
     setupSearchForm();
     setupQuickFilters();
     setupSearchSuggestions();

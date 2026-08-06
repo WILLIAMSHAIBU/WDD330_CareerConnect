@@ -18,7 +18,8 @@ import {
     showToast,
     debounce,
     initializeTheme,
-    setupThemeToggle
+    setupThemeToggle,
+    applyTheme
 } from './ui.js';
 
 // State
@@ -52,7 +53,10 @@ const filterCheckboxes = document.querySelectorAll('input[type="checkbox"]');
  */
 function initializeSearchPage() {
     initializeTheme();
-    setupThemeToggle(document.getElementById('themeToggle'));
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        setupThemeToggle(themeToggle);
+    }
     setupSearchForm();
     setupFilters();
     setupSearchSuggestions();
@@ -64,23 +68,6 @@ function initializeSearchPage() {
     
     // Load saved filters
     loadSavedFilters();
-}
-
-/**
- * Setup theme toggle for search page
- */
-function setupThemeToggle(button) {
-    if (!button) return;
-    
-    button.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-        
-        const { applyTheme } = require('./ui.js');
-        applyTheme(newTheme);
-        localStorage.setItem('careerconnect_theme', newTheme);
-        showToast(`${newTheme.charAt(0).toUpperCase() + newTheme.slice(1)} mode enabled`, 'info');
-    });
 }
 
 /**

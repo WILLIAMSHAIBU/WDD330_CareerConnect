@@ -46,7 +46,10 @@ let currentCompany = null;
  */
 function initializeCompanyPage() {
     initializeTheme();
-    setupThemeToggle(document.getElementById('themeToggle'));
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        setupThemeToggle(themeToggle);
+    }
     setupEventListeners();
     loadCompanyData();
 }

@@ -52,7 +52,7 @@ function normalizeJobData(rawJob, provider) {
                 description: rawJob.description || 'No description available',
                 salary: rawJob.salary || 'Not specified',
                 employmentType: rawJob.job_type || 'Full-time',
-                postedDate: rawJob publication_date || new Date().toISOString(),
+                postedDate: rawJob.publication_date || new Date().toISOString(),
                 url: rawJob.url || '#',
                 logo: rawJob.company_logo || null,
                 tags: rawJob.tags || [],
@@ -114,16 +114,10 @@ function generateJobId(job) {
  * @param {Object} options - Fetch options
  * @returns {Promise<Object>} API response data
  */
-async function fetchWithRetry(url, options = {}, retries = 3) {
+async function fetchWithRetry(url, options = {}, retries = 1, timeoutMs = 1500) {
     for (let i = 0; i < retries; i++) {
         try {
-            const response = await fetch(url, {
-                ...options,
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...options.headers
-                }
-            });
+            const response = await fetchWithTimeout(url, options, timeoutMs);
             
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
@@ -137,9 +131,37 @@ async function fetchWithRetry(url, options = {}, retries = 3) {
                 throw error;
             }
             
-            // Exponential backoff
-            await new Promise(resolve => setTimeout(resolve, Math.pow(2, i) * 1000));
+            // Short backoff before retrying once
+            await new Promise(resolve => setTimeout(resolve, 500));
         }
+    }
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs) {
+    const controller = new AbortController();
+    let timeoutId;
+
+    const timeoutPromise = new Promise((_, reject) => {
+        timeoutId = setTimeout(() => {
+            controller.abort();
+            reject(new Error(`Request timed out after ${timeoutMs}ms`));
+        }, timeoutMs);
+    });
+
+    try {
+        return await Promise.race([
+            fetch(url, {
+                ...options,
+                signal: controller.signal,
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                }
+            }),
+            timeoutPromise
+        ]);
+    } finally {
+        clearTimeout(timeoutId);
     }
 }
 
@@ -161,61 +183,49 @@ function switchApiProvider() {
  */
 export async function fetchJobs(params = {}) {
     const { keyword, location, employmentType, page = 1 } = params;
-    
-    try {
-        let jobs = [];
-        
-        // Try current API provider
-        if (currentApiProvider === 'arbeitnow') {
-            const data = await fetchWithRetry(API_CONFIG.arbeitnow.baseUrl + API_CONFIG.arbeitnow.endpoints.jobs);
-            jobs = data.data || [];
+    const providerOrder = currentApiProvider === 'remotive' ? ['remotive'] : ['arbeitnow', 'remotive'];
+
+    for (const provider of providerOrder) {
+        try {
+            currentApiProvider = provider;
+            let jobs = [];
             
-            // Normalize and filter jobs
-            jobs = jobs.map(job => normalizeJobData(job, 'arbeitnow'));
-            
-        } else if (currentApiProvider === 'remotive') {
-            let endpoint = API_CONFIG.remotive.endpoints.jobs;
-            
-            if (keyword) {
-                endpoint = API_CONFIG.remotive.endpoints.search + encodeURIComponent(keyword);
+            if (provider === 'arbeitnow') {
+                const data = await fetchWithRetry(API_CONFIG.arbeitnow.baseUrl + API_CONFIG.arbeitnow.endpoints.jobs);
+                jobs = data.data || [];
+                jobs = jobs.map(job => normalizeJobData(job, 'arbeitnow'));
+            } else if (provider === 'remotive') {
+                let endpoint = API_CONFIG.remotive.endpoints.jobs;
+                
+                if (keyword) {
+                    endpoint = API_CONFIG.remotive.endpoints.search + encodeURIComponent(keyword);
+                }
+                
+                const data = await fetchWithRetry(API_CONFIG.remotive.baseUrl + endpoint);
+                jobs = data.jobs || [];
+                jobs = jobs.map(job => normalizeJobData(job, 'remotive'));
             }
             
-            const data = await fetchWithRetry(API_CONFIG.remotive.baseUrl + endpoint);
-            jobs = data.jobs || [];
+            jobs = filterJobs(jobs, { keyword, location, employmentType });
             
-            // Normalize jobs
-            jobs = jobs.map(job => normalizeJobData(job, 'remotive'));
+            const pageSize = 12;
+            const startIndex = (page - 1) * pageSize;
+            const paginatedJobs = jobs.slice(startIndex, startIndex + pageSize);
+            
+            return {
+                jobs: paginatedJobs,
+                total: jobs.length,
+                page,
+                pageSize,
+                totalPages: Math.ceil(jobs.length / pageSize)
+            };
+        } catch (error) {
+            console.error(`Error fetching from ${provider}:`, error);
         }
-        
-        // Apply client-side filtering
-        jobs = filterJobs(jobs, { keyword, location, employmentType });
-        
-        // Apply pagination
-        const pageSize = 12;
-        const startIndex = (page - 1) * pageSize;
-        const paginatedJobs = jobs.slice(startIndex, startIndex + pageSize);
-        
-        return {
-            jobs: paginatedJobs,
-            total: jobs.length,
-            page,
-            pageSize,
-            totalPages: Math.ceil(jobs.length / pageSize)
-        };
-        
-    } catch (error) {
-        console.error(`Error fetching from ${currentApiProvider}:`, error);
-        
-        // Try switching to fallback API
-        if (currentApiProvider === 'arbeitnow') {
-            switchApiProvider();
-            return fetchJobs(params);
-        }
-        
-        // If all APIs fail, return mock data for demo purposes
-        console.warn('All APIs failed, returning mock data');
-        return getMockJobs(params);
     }
+
+    console.warn('All APIs failed, returning mock data');
+    return getMockJobs(params);
 }
 
 /**

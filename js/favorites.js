@@ -41,7 +41,10 @@ const clearHistoryBtn = document.getElementById('clearHistory');
  */
 function initializeFavoritesPage() {
     initializeTheme();
-    setupThemeToggle(document.getElementById('themeToggle'));
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        setupThemeToggle(themeToggle);
+    }
     setupEventListeners();
     loadFavorites();
     loadRecentlyViewed();

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View company information and open positions on CareerConnect">
+    <title>Company Details - CareerConnect</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+  <script type="module" crossorigin src="/WDD330_CareerConnect/assets/company-BBxJHRPd.js"></script>
+  <link rel="modulepreload" crossorigin href="/WDD330_CareerConnect/assets/ui-BlxX2go_.js">
+  <link rel="modulepreload" crossorigin href="/WDD330_CareerConnect/assets/api-CUxPOO9b.js">
+  <link rel="stylesheet" crossorigin href="/WDD330_CareerConnect/assets/ui-DOtFN4cG.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand" aria-label="CareerConnect Home">
+                <img src="/WDD330_CareerConnect/assets/logo-CTDKSg5w.png" alt="" class="navbar-logo" width="40" height="40" aria-hidden="true">
+                <span class="navbar-title">CareerConnect</span>
+            </a>
+            
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="jobs.html" class="nav-link">Find Jobs</a>
+                </li>
+                <li class="nav-item">
+                    <a href="favorites.html" class="nav-link">Favorites</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Company Header Section -->
+    <section class="company-header" aria-labelledby="company-name">
+        <div class="container">
+            <div class="company-header-content">
+                <div class="company-logo-container" id="companyLogoContainer">
+                    <div class="company-logo-skeleton skeleton-logo" aria-hidden="true"></div>
+                </div>
+                <div class="company-info">
+                    <h1 id="company-name" class="company-name">Loading...</h1>
+                    <p class="company-industry" id="companyIndustry">-</p>
+                    <div class="company-meta">
+                        <span class="company-location" id="companyLocation">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M8 1C5.23858 1 3 3.23858 3 6C3 9.5 8 14 8 14C8 14 13 9.5 13 6C13 3.23858 10.7614 1 8 1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            <span id="companyLocationText">-</span>
+                        </span>
+                        <a href="#" class="company-website" id="companyWebsite" target="_blank" rel="noopener noreferrer">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M10 6L14 2M14 2H10M14 2V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 8C2 5.79086 3.79086 4 6 4H9C11.2091 4 13 5.79086 13 8V11C13 13.2091 11.2091 15 9 15H6C3.79086 15 2 13.2091 2 11V8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Visit Website
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Details Section -->
+    <section class="section" aria-labelledby="company-details-title">
+        <div class="container">
+            <div class="company-layout">
+                <!-- Main Content -->
+                <div class="company-main">
+                    <div class="company-section">
+                        <h2 id="company-details-title" class="section-title">About Company</h2>
+                        <div class="company-description" id="companyDescription">
+                            Loading company description...
+                        </div>
+                    </div>
+                    
+                    <div class="company-section">
+                        <h2 class="section-title">Open Positions</h2>
+                        <div class="jobs-grid" id="companyJobs">
+                            <!-- Skeleton loading -->
+                            <div class="job-card skeleton" aria-hidden="true">
+                                <div class="job-card-header">
+                                    <div class="skeleton-logo"></div>
+                                    <div class="skeleton-text skeleton-title"></div>
+                                </div>
+                                <div class="job-card-body">
+                                    <div class="skeleton-text skeleton-line"></div>
+                                    <div class="skeleton-text skeleton-line"></div>
+                                    <div class="skeleton-text skeleton-short"></div>
+                                </div>
+                            </div>
+                            <div class="job-card skeleton" aria-hidden="true">
+                                <div class="job-card-header">
+                                    <div class="skeleton-logo"></div>
+                                    <div class="skeleton-text skeleton-title"></div>
+                                </div>
+                                <div class="job-card-body">
+                                    <div class="skeleton-text skeleton-line"></div>
+                                    <div class="skeleton-text skeleton-line"></div>
+                                    <div class="skeleton-text skeleton-short"></div>
+                                </div>
+                            </div>
+                            <div class="job-card skeleton" aria-hidden="true">
+                                <div class="job-card-header">
+                                    <div class="skeleton-logo"></div>
+                                    <div class="skeleton-text skeleton-title"></div>
+                                </div>
+                                <div class="job-card-body">
+                                    <div class="skeleton-text skeleton-line"></div>
+                                    <div class="skeleton-text skeleton-line"></div>
+                                    <div class="skeleton-text skeleton-short"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Empty State -->
+                        <div class="empty-state" id="jobsEmptyState" hidden>
+                            <svg class="empty-icon" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="32" cy="32" r="28" stroke="#E0E0E0" stroke-width="4"/>
+                                <path d="M32 20V32M32 44V44.01" stroke="#E0E0E0" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                            <h3 class="empty-title">No open positions</h3>
+                            <p class="empty-text">This company currently doesn't have any open positions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <aside class="company-sidebar">
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">Company Stats</h3>
+                        <div class="company-stats">
+                            <div class="company-stat">
+                                <span class="stat-label">Industry</span>
+                                <span class="stat-value" id="statIndustry">-</span>
+                            </div>
+                            <div class="company-stat">
+                                <span class="stat-label">Company Size</span>
+                                <span class="stat-value" id="statSize">-</span>
+                            </div>
+                            <div class="company-stat">
+                                <span class="stat-label">Founded</span>
+                                <span class="stat-value" id="statFounded">-</span>
+                            </div>
+                            <div class="company-stat">
+                                <span class="stat-label">Open Positions</span>
+                                <span class="stat-value" id="statPositions">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">Quick Actions</h3>
+                        <div class="sidebar-actions">
+                            <button class="btn btn-outline btn-block" id="followCompany">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path d="M8 1L10 5H14L11 8L12 12L8 10L4 12L5 8L2 5H6L8 1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Follow Company
+                            </button>
+                            <button class="btn btn-outline btn-block" id="shareCompany">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path d="M8 7V13M8 13C8 13 5 13 5 11C5 9 8 9 8 9M8 13C8 13 11 13 11 11C11 9 8 9 8 9M4 5C4 3.34315 5.34315 2 7 2H9C10.6569 2 12 3.34315 12 5C12 6.65685 10.6569 8 9 8H7C5.34315 8 4 6.65685 4 5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Share
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">Similar Companies</h3>
+                        <div class="similar-companies" id="similarCompanies">
+                            <!-- Similar companies will be populated here -->
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-container">
+            <div class="footer-section">
+                <h3 class="footer-title">CareerConnect</h3>
+                <p class="footer-text">Your gateway to finding the perfect job opportunity. Connect with top employers and build your career.</p>
+            </div>
+        
+            <div class="footer-section">
+                <h4 class="footer-heading">Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 CareerConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" role="alert" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner" aria-hidden="true">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- JavaScript -->
+</body>
+</html>

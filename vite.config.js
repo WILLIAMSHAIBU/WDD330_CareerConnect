@@ -8,6 +8,16 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    sourcemap: true
+    sourcemap: true,
+    rollupOptions: {
+      input: {
+        main: './index.html',
+        jobs: './jobs.html',
+        favorites: './favorites.html',
+        about: './about.html',
+        contact: './contact.html',
+        company: './company.html'
+      }
+    }
   }
 });

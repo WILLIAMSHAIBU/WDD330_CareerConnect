@@ -12,8 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     
     <!-- CSS -->
-  <script type="module" crossorigin src="/WDD330_CareerConnect/assets/index-DukGdC8E.js"></script>
-  <link rel="stylesheet" crossorigin href="/WDD330_CareerConnect/assets/index-njjunaLK.css">
+  <script type="module" crossorigin src="/WDD330_CareerConnect/assets/index-CogNfE08.js"></script>
+  <link rel="stylesheet" crossorigin href="/WDD330_CareerConnect/assets/index-DOtFN4cG.css">
 </head>
 <body>
     <!-- Navigation -->
@@ -33,6 +33,12 @@
                 </li>
                 <li class="nav-item">
                     <a href="favorites.html" class="nav-link">Favorites</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
                 </li>
             </ul>
         </div>
@@ -214,20 +220,10 @@
             </div>
             
             <div class="footer-section">
-                <h4 class="footer-heading">Resources</h4>
-                <ul class="footer-links">
-                    <li><a href="#">Career Tips</a></li>
-                    <li><a href="#">Resume Builder</a></li>
-                    <li><a href="#">Interview Prep</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-section">
                 <h4 class="footer-heading">Connect</h4>
                 <ul class="footer-links">
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Contact</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
         </div>
@@ -238,6 +234,21 @@
             </div>
         </div>
     </footer>
+
+    <!-- Job Details Modal -->
+    <div class="modal" id="jobModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Close modal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Job details will be injected here -->
+            </div>
+        </div>
+    </div>
 
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer" role="alert" aria-live="polite" aria-atomic="true"></div>

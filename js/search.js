@@ -18,7 +18,8 @@ import {
     showToast,
     debounce,
     initializeTheme,
-    setupThemeToggle
+    setupThemeToggle,
+    setupModalListeners
 } from './ui.js';
 
 // State
@@ -61,6 +62,7 @@ function initializeSearchPage() {
     setupSearchSuggestions();
     setupPagination();
     setupSort();
+    setupModalListeners();
     
     // Load initial jobs
     loadJobs();

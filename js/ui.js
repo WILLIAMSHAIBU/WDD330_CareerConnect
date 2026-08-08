@@ -260,9 +260,288 @@ function navigateToJob(job) {
     // Store job data for details page
     sessionStorage.setItem('currentJob', JSON.stringify(job));
     
-    // Navigate to jobs page with job details modal
-    // For now, just show a toast (would be enhanced with proper routing)
-    showToast(`Viewing: ${job.title}`, 'info');
+    // Show job details modal
+    showJobModal(job);
+}
+
+/**
+ * Show job details modal
+ * @param {Object} job - Job object
+ */
+function showJobModal(job) {
+    const modal = document.getElementById('jobModal');
+    const modalBody = document.getElementById('modalBody');
+    
+    if (!modal || !modalBody) return;
+    
+    const logoUrl = job.logo || getDefaultLogo(job.company);
+    const postedDate = formatDate(job.postedDate);
+    
+    modalBody.innerHTML = `
+        <div class="job-detail-header">
+            <img 
+                src="${logoUrl}" 
+                alt="${job.company} logo" 
+                class="job-detail-logo"
+                onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 fill=%22%23E5F0FF%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2236%22 fill=%22%230F62FE%22%3E${job.company.charAt(0).toUpperCase()}%3C/text%3E%3C/svg%3E'"
+            >
+            <div class="job-detail-title-section">
+                <h2 class="job-detail-title">${escapeHtml(job.title)}</h2>
+                <p class="job-detail-company">${escapeHtml(job.company)}</p>
+                <div class="job-detail-meta">
+                    <div class="job-detail-meta-item">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1Z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M8 5V8L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>${postedDate}</span>
+                    </div>
+                    <div class="job-detail-meta-item">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 1L3 5V11C3 11.5304 3.21071 12.0391 3.58579 12.4142C3.96086 12.7893 4.46957 13 5 13H11C11.5304 13 12.0391 12.7893 12.4142 12.4142C12.7893 12.0391 13 11.5304 13 11V5L8 1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>${escapeHtml(job.location)}</span>
+                    </div>
+                    <div class="job-detail-meta-item">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 13C10.7614 13 13 10.7614 13 8C13 5.23858 10.7614 3 8 3C5.23858 3 3 5.23858 3 8C3 10.7614 5.23858 13 8 13Z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M8 5V8L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>${escapeHtml(job.employmentType)}</span>
+                    </div>
+                    <div class="job-detail-meta-item">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1Z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M8 4V8L11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>${escapeHtml(job.salary)}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="job-detail-section">
+            <h3 class="job-detail-section-title">Description</h3>
+            <div class="job-detail-description">
+                ${escapeHtml(job.description)}
+            </div>
+        </div>
+        
+        ${job.tags && job.tags.length > 0 ? `
+        <div class="job-detail-section">
+            <h3 class="job-detail-section-title">Tags</h3>
+            <div class="job-detail-tags">
+                ${job.tags.map(tag => `<span class="job-detail-tag">${escapeHtml(tag)}</span>`).join('')}
+            </div>
+        </div>
+        ` : ''}
+        
+        <div class="job-detail-section">
+            <h3 class="job-detail-section-title">Apply for this position</h3>
+            <form class="application-form" id="applicationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="country">Country *</label>
+                    <input type="text" id="country" name="country" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="coverLetter">Cover Letter</label>
+                    <textarea id="coverLetter" name="coverLetter" rows="5" placeholder="Tell us why you're interested in this position..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cv">CV/Resume *</label>
+                    <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                    <small class="form-hint">Accepted formats: PDF, DOC, DOCX</small>
+                </div>
+                
+                <div class="job-detail-actions">
+                    <button type="submit" class="job-detail-button primary">
+                        Submit Application
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="job-detail-button secondary" id="modalBookmarkButton" data-job-id="${job.id}">
+                        ${isFavorite(job.id) ? 'Remove from Favorites' : 'Add to Favorites'}
+                    </button>
+                </div>
+            </form>
+        </div>
+    `;
+    
+    // Add bookmark button handler
+    const bookmarkBtn = modalBody.querySelector('#modalBookmarkButton');
+    if (bookmarkBtn) {
+        bookmarkBtn.addEventListener('click', async () => {
+            try {
+                const { fetchJobById } = await import('./api.js');
+                const jobData = await fetchJobById(job.id);
+                
+                if (!jobData) {
+                    showToast('Job not found', 'error');
+                    return;
+                }
+                
+                if (isFavorite(job.id)) {
+                    removeFavorite(job.id);
+                    bookmarkBtn.textContent = 'Add to Favorites';
+                    showToast('Removed from favorites', 'info');
+                } else {
+                    addFavorite(jobData);
+                    bookmarkBtn.textContent = 'Remove from Favorites';
+                    showToast('Added to favorites', 'success');
+                }
+            } catch (error) {
+                console.error('Error toggling bookmark:', error);
+                showToast('Error updating favorites', 'error');
+            }
+        });
+    }
+    
+    // Add form submission handler
+    const applicationForm = modalBody.querySelector('#applicationForm');
+    if (applicationForm) {
+        applicationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleApplicationSubmit(job, applicationForm);
+        });
+    }
+    
+    // Show modal
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    
+    // Trap focus in modal
+    const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+    
+    firstElement.focus();
+    
+    modal.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+            if (e.shiftKey) {
+                if (document.activeElement === firstElement) {
+                    e.preventDefault();
+                    lastElement.focus();
+                }
+            } else {
+                if (document.activeElement === lastElement) {
+                    e.preventDefault();
+                    firstElement.focus();
+                }
+            }
+        }
+        
+        if (e.key === 'Escape') {
+            hideJobModal();
+        }
+    });
+}
+
+/**
+ * Hide job details modal
+ */
+function hideJobModal() {
+    const modal = document.getElementById('jobModal');
+    if (!modal) return;
+    
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+/**
+ * Handle application form submission
+ * @param {Object} job - Job object
+ * @param {HTMLFormElement} form - Form element
+ */
+function handleApplicationSubmit(job, form) {
+    const formData = new FormData(form);
+    const cvFile = formData.get('cv');
+    
+    // Validate required fields
+    const firstName = formData.get('firstName');
+    const lastName = formData.get('lastName');
+    const email = formData.get('email');
+    const country = formData.get('country');
+    
+    if (!firstName || !lastName || !email || !country || !cvFile.name) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+    }
+    
+    // Create application data object
+    const applicationData = {
+        jobId: job.id,
+        jobTitle: job.title,
+        company: job.company,
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+        country: country,
+        coverLetter: formData.get('coverLetter') || '',
+        cvFileName: cvFile.name,
+        cvFileSize: cvFile.size,
+        cvFileType: cvFile.type,
+        submittedAt: new Date().toISOString()
+    };
+    
+    // Store application in localStorage
+    try {
+        const applications = JSON.parse(localStorage.getItem('careerconnect_applications') || '[]');
+        applications.push(applicationData);
+        localStorage.setItem('careerconnect_applications', JSON.stringify(applications));
+        
+        // Show success message
+        showToast('Application submitted successfully!', 'success');
+        
+        // Reset form and close modal
+        form.reset();
+        setTimeout(() => {
+            hideJobModal();
+        }, 1500);
+    } catch (error) {
+        console.error('Error saving application:', error);
+        showToast('Error submitting application', 'error');
+    }
+}
+
+/**
+ * Setup modal event listeners
+ */
+export function setupModalListeners() {
+    const modal = document.getElementById('jobModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalOverlay = document.getElementById('modalOverlay');
+    
+    if (!modal) return;
+    
+    // Close button
+    if (modalClose) {
+        modalClose.addEventListener('click', hideJobModal);
+    }
+    
+    // Overlay click
+    if (modalOverlay) {
+        modalOverlay.addEventListener('click', hideJobModal);
+    }
 }
 
 // ==================== Empty States ====================
@@ -350,6 +629,8 @@ export function applyTheme(theme) {
     document.body.classList.remove('light-theme', 'dark-theme');
     document.body.classList.add(`${theme}-theme`);
 }
+
+export { hideJobModal };
 
 /**
  * Initialize theme from storage or system preference

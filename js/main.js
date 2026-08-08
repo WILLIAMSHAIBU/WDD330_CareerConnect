@@ -17,7 +17,8 @@ import {
     debounce,
     initializeTheme,
     setupThemeToggle,
-    applyTheme
+    applyTheme,
+    setupModalListeners
 } from './ui.js';
 
 // DOM Elements
@@ -45,6 +46,7 @@ function initializeHomePage() {
     setupSearchForm();
     setupQuickFilters();
     setupSearchSuggestions();
+    setupModalListeners();
     
     // Load initial jobs
     loadFeaturedJobs();

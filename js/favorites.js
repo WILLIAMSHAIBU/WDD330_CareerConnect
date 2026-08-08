@@ -23,7 +23,8 @@ import {
     hideEmptyState,
     showToast,
     initializeTheme,
-    setupThemeToggle
+    setupThemeToggle,
+    setupModalListeners
 } from './ui.js';
 
 // DOM Elements
@@ -46,6 +47,7 @@ function initializeFavoritesPage() {
         setupThemeToggle(themeToggle);
     }
     setupEventListeners();
+    setupModalListeners();
     loadFavorites();
     loadRecentlyViewed();
     updateStats();
